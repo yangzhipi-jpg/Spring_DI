@@ -5,8 +5,14 @@
 
     <bean id="bookDao" class="com.zack.dao.impl.BookDaoImpl"/>
 
+    <bean id="userDao" class="com.zack.dao.impl.UserDaoImpl">
+        <constructor-arg name="connectionDrive" value="mysql"/>
+        <constructor-arg name="connNum" value="15"/>
+    </bean>
+
     <bean id="bookService" class="com.zack.service.impl.BookServiceImpl">
         <constructor-arg name="bookDao" ref="bookDao"/>
+        <constructor-arg name="userDao" ref="userDao"/>
     </bean>
 
 
