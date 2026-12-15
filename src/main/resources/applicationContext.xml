@@ -3,7 +3,8 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="bookDao" class="com.zack.dao.impl.BookDaoImpl"/>
+<!--    标准写法-->
+    <!--<bean id="bookDao" class="com.zack.dao.impl.BookDaoImpl"/>
 
     <bean id="userDao" class="com.zack.dao.impl.UserDaoImpl">
         <constructor-arg name="connectionDrive" value="mysql"/>
@@ -13,7 +14,18 @@
     <bean id="bookService" class="com.zack.service.impl.BookServiceImpl">
         <constructor-arg name="bookDao" ref="bookDao"/>
         <constructor-arg name="userDao" ref="userDao"/>
+    </bean>-->
+
+    <bean id="bookDao" class="com.zack.dao.impl.BookDaoImpl"/>
+
+    <bean id="userDao" class="com.zack.dao.impl.UserDaoImpl">
+        <constructor-arg index="1" value="100"/>
+        <constructor-arg index="0" value="redis"/>
     </bean>
 
+    <bean id="bookService" class="com.zack.service.impl.BookServiceImpl">
+        <constructor-arg index="1" ref="userDao"/>
+        <constructor-arg index="0" ref="bookDao"/>
+    </bean>
 
 </beans>
